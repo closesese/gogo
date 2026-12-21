@@ -95,13 +95,14 @@ rt{color:var(--rt);font-size:.52em;font-weight:400}
 .sheet .mn{font-size:18px;font-weight:700;margin:10px 0 4px}
 .sheet .nt2{font-size:15px;color:var(--mute);margin:0}
 .sheet .close{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;cursor:pointer}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--app);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--app);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
 nav button{font:inherit;font-size:13px;min-height:62px;border:0;background:none;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button b{font-size:20px;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1}
 nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%}
 .toast[hidden]{display:none}
 .foot{color:var(--mute);font-size:13px;margin-top:20px}
+.arch{display:grid;gap:10px}.arch a{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:14px;padding:12px 16px}.arch a.cur{outline:2px solid var(--acc)}.arch b{display:block;font-size:17px}.arch span{font-size:14px;color:var(--mute)}.arch .d{color:var(--acc);font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -132,11 +133,17 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 <div id="deck"></div>
 <p class="foot">원문은 공식 계정 게시물에서 인용했고, 예문은 학습용으로 만든 문장이에요.</p>
 </section>
+<section class="view" id="v-arch" hidden>
+<h2>지난 호</h2>
+<p class="sub">날짜를 누르면 그날 공부가 열려요.</p>
+<div id="arch" class="arch"></div>
+</section>
 </main>
 <nav>
 <button data-v="orig" aria-current="page"><b>文</b>원문</button>
 <button data-v="words"><b>語</b>단어·예문</button>
 <button data-v="quiz"><b>覚</b>암기 카드</button>
+<button data-v="arch"><b>録</b>지난 호</button>
 </nav>
 </div>
 <div class="scrim" id="scrim" hidden></div>
@@ -278,6 +285,21 @@ for(const [id,key,def,cls,name] of opts){const b=$(id);const set=(on,msg)=>{b.se
 const tabs=document.querySelectorAll('nav button');
 const show=v=>{for(const t of tabs){if(t.dataset.v===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;scrollTo(0,0)};
 for(const t of tabs)t.addEventListener('click',()=>show(t.dataset.v));
+}
+</script>
+<script>
+{
+const inIssue=location.pathname.includes('/issues/');
+const base=inIssue?'':'issues/';
+const el=document.getElementById('arch');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const here=(location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html$/)||[])[1];
+fetch(base+'index.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+ const wd=['일','월','화','수','목','금','토'];
+ el.innerHTML=list.map((x,i)=>{const d=new Date(x.date+'T00:00:00');const lab=`${d.getMonth()+1}월 ${d.getDate()}일 (${wd[d.getDay()]})`;
+  const href=i===0?(inIssue?'../':'./'):base+x.date+'.html';const cur=(here?here===x.date:i===0)?' cur':'';
+  return `<a class="${cur.trim()}" href="${esc(href)}"><span class="d">${lab}${i===0?' · 오늘':''}</span><b>${esc(x.title)}</b><span class="jp">${esc(x.words||'')}</span></a>`}).join('');
+}).catch(()=>{el.textContent='지난 호 목록을 불러오지 못했어요.'});
 }
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>

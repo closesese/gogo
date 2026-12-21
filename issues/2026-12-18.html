@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GOGO 일본어</title>
+<meta name="claude:search" content="공연 공식 공지로 일본어를 하루 5분 공부하는 모바일 앱 화면. 원문 단어를 누르면 사전 카드가 뜨고, 해석과 후리가나를 아이콘으로 켜고 끈다. 단어와 예문은 음성으로 듣고, 퀴즈는 뒤집어 외우는 단어 카드다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2f3,#0e0e12);--app:light-dark(#ffffff,#17161b);--ink:light-dark(#18181d,#f1eff2);--mute:light-dark(#6a6a74,#a5a3ad);--card:light-dark(#f6f4f5,#222128);--line:light-dark(#e6e2e5,#2e2c34);--acc:light-dark(#c4122f,#ff5a72);--band:light-dark(#c4122f,#7d0b1f);--rt:light-dark(#c4122f,#ff8a9b);--hl:light-dark(#fde3e7,#4a1620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.jp{font-family:"Zen Kaku Gothic New","Noto Sans KR",sans-serif}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--app);display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px 16px;display:flex;align-items:center;gap:6px}
+header .t{margin-inline-end:auto;line-height:1.25}
+header .t b{display:block;font-size:18px}
+header .t span{font-size:13px;opacity:.85}
+.ic{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:900 19px/1 "Zen Kaku Gothic New",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.ic small{position:absolute;right:-2px;bottom:-2px;font-size:10px;font-weight:700;background:#fff;color:var(--band);border-radius:7px;padding:1px 4px;line-height:1.3}
+.ic[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+.ic[aria-pressed=true] small{background:var(--band);color:#fff}
+.ic[aria-pressed=false]{opacity:.75}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header button:focus-visible{outline-color:#fff}
+main{flex:1;padding:16px 16px calc(env(safe-area-inset-bottom) + 92px)}
+.view[hidden]{display:none}
+h2{font-size:20px;line-height:1.25;margin:4px 0 4px}
+h3{font-size:17px;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+.sub a{color:var(--acc)}
+rt{color:var(--rt);font-size:.52em;font-weight:400}
+.nf-o #orig rt,.nf-c .fc rt{visibility:hidden}
+.ln{padding:10px 0;border-bottom:1px solid var(--line)}
+.ln .o{margin:0;font-size:21px;line-height:2.2;font-weight:700}
+.ln.t1 .o{font-size:24px;font-weight:900}
+.ln .k{margin:4px 0 0;font-size:15px;color:var(--mute);background:var(--card);border-radius:8px;padding:8px 12px}
+.nt .k,.nt .sk{display:none}
+.tok{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0;border-bottom:2px dotted var(--rt);border-radius:3px;cursor:pointer;line-height:inherit}
+.tok:hover,.tok.on{background:var(--hl)}
+.tip{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc)}
+.row{display:flex;align-items:center;gap:8px}
+.row>:first-child{flex:1}
+.w{font-size:28px;font-weight:900;line-height:1.85;margin:0}
+.m{font-weight:700;margin:0 0 8px}
+.ex{display:flex;gap:8px;align-items:flex-start;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.ex div{flex:1}
+.s{font-size:18px;line-height:2.1;margin:0}
+.sk{color:var(--mute);font-size:14px;margin:2px 0 0}
+.sp{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--app);color:var(--acc);cursor:pointer;display:grid;place-items:center;padding:0}
+.sp svg{width:22px;height:22px}
+.sp.play{background:var(--acc);color:#fff}
+.card.key{background:var(--band);color:#fff}
+.card.key .tag,.card.key .sk,.card.key rt{color:#ffd3da}.card.key .ex{border-color:rgba(255,255,255,.3)}
+.card.key .sp{background:rgba(255,255,255,.18);color:#fff}
+.kj{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.kj .big{font-size:60px;font-weight:900;line-height:1;color:var(--acc)}
+.kj p{margin:0}
+/* flashcards */
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.fl{width:100%;min-height:260px;border:0;border-radius:20px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.fl .fw{font-size:44px;font-weight:900;line-height:1.3}
+.fl .fr{font-size:22px;color:var(--acc);font-weight:700}
+.fl .fm{font-size:18px;font-weight:700}
+.fl .fe{font-size:15px;color:var(--mute);line-height:1.9;margin-top:6px}
+.fl .hint{font-size:13px;color:var(--mute);margin-top:10px}
+.fl.back{background:var(--app);border:2px solid var(--acc)}
+.acts{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px}
+.btn{font:inherit;font-size:16px;font-weight:700;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--app);color:var(--ink);cursor:pointer}
+.btn.ok{background:var(--acc);border-color:var(--acc);color:#fff}
+.done{text-align:center;padding:30px 10px}
+.done b{display:block;font-size:24px;margin-bottom:6px}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;background:var(--app);border-radius:20px 20px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 20px);z-index:21;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.scrim[hidden],.sheet[hidden]{display:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet .hw{font-size:34px;font-weight:900;line-height:1.3;margin:0}
+.sheet .rd{font-size:18px;color:var(--acc);font-weight:700;margin:0}
+.sheet .pos{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
+.sheet .mn{font-size:18px;font-weight:700;margin:10px 0 4px}
+.sheet .nt2{font-size:15px;color:var(--mute);margin:0}
+.sheet .close{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--app);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{font:inherit;font-size:13px;min-height:62px;border:0;background:none;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button b{font-size:20px;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1}
+nav button[aria-current=page]{color:var(--acc);font-weight:700}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%}
+.toast[hidden]{display:none}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+.arch{display:grid;gap:10px}.arch a{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:14px;padding:12px 16px}.arch a.cur{outline:2px solid var(--acc)}.arch b{display:block;font-size:17px}.arch span{font-size:14px;color:var(--mute)}.arch .d{color:var(--acc);font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="t"><b>GOGO 일본어</b><span>12월 18일 · 5분</span></div>
+<button class="ic" id="o-tr" aria-pressed="false" aria-label="해석 보기" title="해석">訳</button>
+<button class="ic" id="o-fo" aria-pressed="true" aria-label="원문 후리가나" title="원문 후리가나">ふ<small>文</small></button>
+<button class="ic" id="o-fc" aria-pressed="true" aria-label="단어·예문 후리가나" title="단어·예문 후리가나">ふ<small>語</small></button>
+</header>
+<main>
+<section class="view" id="v-orig">
+<h2>오늘의 원문</h2>
+<p class="sub">堂本剛 / .ENDRECHERI. 【STAFF】 공식 X · 12월 5일 · <a href="https://x.com/hotcake_staff/status/2129053353959362722">원문</a></p>
+<div id="orig"></div>
+<p class="tip">점선 단어를 누르면 사전이 열려요. 訳 아이콘은 한 줄 해석, ふ文 아이콘은 원문 후리가나, ふ語 아이콘은 단어·예문 후리가나를 켜고 꺼요.</p>
+</section>
+<section class="view fc" id="v-words" hidden>
+<h2>단어와 예문</h2>
+<p class="sub">스피커를 누르면 일본어로 읽어줘요.</p>
+<div class="cards" id="words"></div>
+<h3>오늘의 한자</h3>
+<div class="card" id="kanji"></div>
+</section>
+<section class="view fc" id="v-quiz" hidden>
+<h2>단어 암기 카드</h2>
+<p class="sub">카드를 눌러 뒤집고, 모르면 「다시」를 눌러 뒤로 보내요.</p>
+<div id="deck"></div>
+<p class="foot">원문은 공식 계정 게시물에서 인용했고, 예문은 학습용으로 만든 문장이에요.</p>
+</section>
+<section class="view" id="v-arch" hidden>
+<h2>지난 호</h2>
+<p class="sub">날짜를 누르면 그날 공부가 열려요.</p>
+<div id="arch" class="arch"></div>
+</section>
+</main>
+<nav>
+<button data-v="orig" aria-current="page"><b>文</b>원문</button>
+<button data-v="words"><b>語</b>단어·예문</button>
+<button data-v="quiz"><b>覚</b>암기 카드</button>
+<button data-v="arch"><b>録</b>지난 호</button>
+</nav>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="단어 사전" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const KANA=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$2');
+const PLAIN=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$1');
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* dictionary: key -> [표기, 읽기, 품사, 뜻, 설명] */
+const D={
+ '年':['年','ねん','명사','년, 해','숫자 뒤에서 ~년. 2027年 = 2027년'],
+ '周年':['周年','しゅうねん','명사','주년','25周年 = 25주년. 기념 공연 공지에 자주 나와요.'],
+ 'ツアー':['ツアー','つあー','명사','투어','영어 tour'],
+ '開催':['開催','かいさい','명사·する동사','개최','開催する = 개최하다. 開催決定 = 개최 결정'],
+ '決定':['決定','けってい','명사·する동사','결정','공지 제목 끝의 「決定！」은 확정 발표라는 뜻'],
+ 'シンガーソングライター':['シンガーソングライター','しんがーそんぐらいたー','명사','싱어송라이터',''],
+ 'として':['として','として','조사','~로서','立場·자격을 나타내요. 歌手として = 가수로서'],
+ 'デビュー':['デビュー','でびゅー','명사·する동사','데뷔',''],
+ '迎える':['迎える','むかえる','동사','맞이하다','기념일·계절·손님을 맞을 때. 30周年を迎える'],
+ 'いたしました':['いたしました','いたしました','동사(겸양)','~했습니다','する의 겸양 표현 いたす의 과거형. 공지문에 자주 써요.'],
+ '誕生日':['誕生日','たんじょうび','명사','생일','堂本剛의 생일은 4/10'],
+ '翌日':['翌日','よくじつ','명사','다음 날','翌〜 = 다음~. 翌月 다음 달, 翌年 다음 해'],
+ '地元':['地元','じもと','명사','고향, 연고지','堂本剛의 고향은 나라현'],
+ '奈良':['奈良','なら','지명','나라 (현·시)',''],
+ 'を皮切りに':['を皮切りに','をかわきりに','문형','~를 시작으로','투어 첫 공연을 말할 때 단골 표현'],
+ '約':['約','やく','접두사','약, 대략','約18年 = 약 18년'],
+ 'ぶり':['ぶり','ぶり','접미사','~만에','18年ぶり = 18년 만에. 久しぶり = 오랜만'],
+ 'となる':['となる','となる','표현','~이 되다','공지문에서 なる보다 딱딱한 말투'],
+ '広島':['広島','ひろしま','지명','히로시마',''],
+ '福岡':['福岡','ふくおか','지명','후쿠오카',''],
+ 'そして':['そして','そして','접속사','그리고',''],
+ '京都':['京都','きょうと','지명','교토',''],
+ 'を経て':['を経て','をへて','문형','~를 거쳐','経る(へる) 지나다, 거치다의 て형'],
+ '横浜':['横浜','よこはま','지명','요코하마',''],
+ 'まで':['まで','まで','조사','~까지',''],
+ '全':['全','ぜん','접두사','전, 총','全8都市 = 총 8개 도시'],
+ '都市':['都市','とし','명사','도시',''],
+ '公演':['公演','こうえん','명사','공연','티켓 공지의 핵심 단어. 1公演につき = 1공연당']
+};
+const EXD={'開催':['ドームツアーの{開催|かいさい}が{決定|けってい}しました。','돔 투어 개최가 결정되었습니다.'],'決定':['{追加|ついか}{公演|こうえん}が{決定|けってい}！','추가 공연 결정!'],'迎える':['デビュー30{周年|しゅうねん}を{迎|むか}えます。','데뷔 30주년을 맞이합니다.'],'翌日':['{当選|とうせん}{発表|はっぴょう}は{締切|しめきり}の{翌日|よくじつ}です。','당첨 발표는 마감 다음 날입니다.'],'地元':['{地元|じもと}での{公演|こうえん}は{特別|とくべつ}です。','고향에서 하는 공연은 특별합니다.'],'ぶり':['5{年|ねん}ぶりのドームツアーです。','5년 만의 돔 투어입니다.'],'を皮切りに':['{東京|とうきょう}{公演|こうえん}を{皮切|かわき}りに、{全国|ぜんこく}ツアーがスタートします。','도쿄 공연을 시작으로 전국 투어가 시작됩니다.'],'を経て':['{京都|きょうと}を{経|へ}て、{横浜|よこはま}で{最終|さいしゅう}{公演|こうえん}を{迎|むか}えます。','교토를 거쳐 요코하마에서 마지막 공연을 맞이합니다.'],'公演':['お{一人|ひとり}{様|さま}1{公演|こうえん}につき4{枚|まい}まで。','1인당 1공연에 4장까지.']};
+
+/* [text@key] = tappable word */
+const T=s=>s.replace(/\[([^\]@]+)@([^\]]+)\]/g,(_,t,k)=>`<button class="tok" data-k="${k}">${R(t)}</button>`).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const orig=[
+ ['t1','2027[{年|ねん}@年]、25[{周年|しゅうねん}@周年][ツアー@ツアー]『CHERISH』[{開催|かいさい}@開催][{決定|けってい}@決定]！！','2027년, 25주년 투어 『CHERISH』 개최 결정!!'],
+ ['','[シンガーソングライター@シンガーソングライター][として@として]CD[デビュー@デビュー]25[{周年|しゅうねん}@周年]を[{迎|むか}える@迎える]2027[{年|ねん}@年]の[ツアー@ツアー]が[{決定|けってい}@決定][いたしました@いたしました]。','싱어송라이터로서 CD 데뷔 25주년을 맞는 2027년의 투어가 결정되었습니다.'],
+ ['','[{誕生日|たんじょうび}@誕生日]の[{翌日|よくじつ}@翌日] 4/11({日|にち}) [{地元|じもと}@地元]・[{奈良|なら}@奈良][を{皮切|かわき}りに@を皮切りに]、','생일 다음 날인 4/11(일) 고향 나라를 시작으로,'],
+ ['','[{約|やく}@約]18[{年|ねん}@年][ぶり@ぶり][となる@となる][{広島|ひろしま}@広島]、[{約|やく}@約]17[{年|ねん}@年][ぶり@ぶり][となる@となる][{福岡|ふくおか}@福岡]、','약 18년 만이 되는 히로시마, 약 17년 만이 되는 후쿠오카,'],
+ ['','[そして@そして]25[{周年|しゅうねん}@周年]を[{迎|むか}える@迎える]5/29({土|ど})の[{京都|きょうと}@京都][を{経|へ}て@を経て]、','그리고 25주년을 맞는 5/29(토) 교토를 거쳐,'],
+ ['','6/26({土|ど}), 27({日|にち})の[{横浜|よこはま}@横浜][まで@まで][{全|ぜん}@全]8[{都市|とし}@都市]12[{公演|こうえん}@公演][となります@となる]。','6/26(토)·27(일) 요코하마까지 총 8개 도시 12공연입니다.']
+];
+$('orig').innerHTML=orig.map(([c,j,k])=>`<div class="ln ${c}"><p class="o jp">${T(j)}</p><p class="k">${k}</p></div>`).join('');
+
+/* words */
+const words=[
+ {w:'{開催|かいさい}',m:'개최',s:EXD['開催']},
+ {w:'{決定|けってい}',m:'결정',s:EXD['決定']},
+ {w:'{迎|むか}える',m:'(기념일을) 맞이하다',s:EXD['迎える']},
+ {w:'{翌日|よくじつ}',m:'다음 날',s:EXD['翌日']},
+ {w:'{地元|じもと}',m:'고향, 연고지',s:EXD['地元']},
+ {w:'〜ぶり',m:'~만에',s:EXD['ぶり']},
+ {tag:'오늘의 문법',w:'〜を{皮切|かわき}りに',m:'~를 시작으로',s:EXD['を皮切りに']},
+ {tag:'같이 보기',w:'〜を{経|へ}て',m:'~를 거쳐',s:EXD['を経て']},
+ {tag:'오늘의 가입·티켓 표현',key:1,w:'{無料|むりょう}{会員|かいいん}{先行|せんこう}',m:'무료 회원 선행 (유료 회원 다음에 열리는 추첨)',s:['{受付|うけつけ}{期間|きかん}は12{月|がつ}23{日|にち}23{時|じ}59{分|ふん}までです。','접수 기간은 12월 23일 23시 59분까지입니다. 지금 funk love 무료 회원(Erother) 선행이 열려 있어요.']}
+];
+const say=[];
+const spk=t=>{say.push(t);return `<button class="sp" data-say="${say.length-1}" aria-label="듣기">${SPK}</button>`};
+$('words').innerHTML=words.map(x=>`<div class="card${x.key?' key':''}">${x.tag?`<span class="tag">${x.tag}</span>`:''}<div class="row"><p class="w jp">${R(x.w)}</p>${spk(KANA(x.w).replace('〜',''))}</div><p class="m">${x.m}</p><div class="ex"><div><p class="s jp">${R(x.s[0])}</p><p class="sk">${x.s[1]}</p></div>${spk(KANA(x.s[0]))}</div></div>`).join('');
+
+const kex=[['{東京|とうきょう}ドームでコンサートが{開催|かいさい}されます。','도쿄돔에서 콘서트가 개최됩니다.'],['このライブはファンクラブ{主催|しゅさい}のイベントです。','이 라이브는 팬클럽 주최 이벤트입니다.']];
+$('kanji').innerHTML=`<div class="kj"><div class="big jp">催</div><div><p class="m" style="margin:0">음 サイ · 훈 もよお‑す</p><p>열다, 개최하다</p><p class="jp" style="font-size:16px;line-height:2.1">${R('{開催|かいさい} 개최 · {主催|しゅさい} 주최 · {催|もよお}し 행사')}</p></div></div>`+kex.map(([j,k])=>`<div class="ex"><div><p class="s jp">${R(j)}</p><p class="sk">${k}</p></div>${spk(KANA(j))}</div>`).join('');
+
+/* speech */
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
+let cur=null;
+const speak=(text,btn)=>{
+ const ss=window.speechSynthesis;
+ if(!ss||!window.SpeechSynthesisUtterance){toast('이 기기 브라우저에서는 음성 듣기를 쓸 수 없어요.');return}
+ ss.cancel();if(cur)cur.classList.remove('play');
+ const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;
+ const v=ss.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;
+ u.onend=u.onerror=()=>btn&&btn.classList.remove('play');
+ if(btn){btn.classList.add('play');cur=btn}
+ try{ss.speak(u)}catch(e){toast('음성을 재생하지 못했어요.')}
+};
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(say[+b.dataset.say],b)});
+
+/* dictionary sheet */
+let lastTok=null;
+const openSheet=k=>{
+ const d=D[k];if(!d)return;
+ const ex=EXD[k];
+ $('sheet').innerHTML=`<div class="grab"></div><button class="close" id="cls" aria-label="닫기">×</button>
+ <div class="row"><div><p class="hw jp">${d[0]}<span class="pos">${d[2]}</span></p><p class="rd jp">${d[1]}</p></div>${spk(d[1])}</div>
+ <p class="mn">${d[3]}</p>${d[4]?`<p class="nt2">${d[4]}</p>`:''}
+ ${ex?`<div class="ex fc" style="margin-top:12px"><div><p class="s jp">${R(ex[0])}</p><p class="sk">${ex[1]}</p></div>${spk(KANA(ex[0]))}</div>`:''}`;
+ $('sheet').hidden=$('scrim').hidden=false;$('cls').focus();
+ $('cls').addEventListener('click',closeSheet);
+};
+const closeSheet=()=>{$('sheet').hidden=$('scrim').hidden=true;if(lastTok){lastTok.classList.remove('on');lastTok.focus()}};
+$('orig').addEventListener('click',e=>{const t=e.target.closest('.tok');if(!t)return;if(lastTok)lastTok.classList.remove('on');lastTok=t;t.classList.add('on');openSheet(t.dataset.k)});
+$('scrim').addEventListener('click',closeSheet);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+
+/* flashcards */
+const deckAll=[
+ ['開催','かいさい','개최','ドームツアーの開催が決定'],
+ ['決定','けってい','결정','追加公演が決定！'],
+ ['迎える','むかえる','맞이하다','30周年を迎える'],
+ ['翌日','よくじつ','다음 날','締切の翌日'],
+ ['地元','じもと','고향, 연고지','地元での公演'],
+ ['〜ぶり','ぶり','~만에','5年ぶりのツアー'],
+ ['〜を皮切りに','をかわきりに','~를 시작으로','東京公演を皮切りに'],
+ ['〜を経て','をへて','~를 거쳐','京都を経て横浜へ'],
+ ['無料会員先行','むりょうかいいんせんこう','무료 회원 선행','受付期間は12/23まで'],
+ ['主催','しゅさい','주최','ファンクラブ主催のイベント'],
+ ['公演','こうえん','공연','1公演につき4枚まで'],
+ ['周年','しゅうねん','주년','25周年ツアー']
+];
+let q=[],known=0,back=false;
+const startDeck=()=>{q=deckAll.map((_,i)=>i);known=0;back=false;drawDeck()};
+const drawDeck=()=>{
+ const total=deckAll.length,el=$('deck');
+ if(!q.length){el.innerHTML=`<div class="done"><b>${total}개 모두 외웠어요</b><p class="sub">내일 새 단어로 다시 만나요.</p><button class="btn ok" id="again" style="padding:0 24px">처음부터 다시</button></div>`;$('again').addEventListener('click',startDeck);return}
+ const c=deckAll[q[0]];
+ el.innerHTML=`<div class="prog"><span>외운 단어 ${known} / ${total}</span><span>남은 카드 ${q.length}</span></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
+ <button class="fl${back?' back':''}" id="card" aria-label="카드 뒤집기">${back?`<span class="fr jp">${c[1]}</span><span class="fw jp" style="font-size:30px">${c[0]}</span><span class="fm">${c[2]}</span><span class="fe jp">${c[3]}</span>`:`<span class="fw jp">${c[0]}</span><span class="hint">눌러서 읽기와 뜻 보기</span>`}</button>
+ <div class="acts"><button class="btn" id="no">다시</button>${spk(c[1])}<button class="btn ok" id="yes">알아요</button></div>`;
+ $('card').addEventListener('click',()=>{back=!back;drawDeck()});
+ $('no').addEventListener('click',()=>{q.push(q.shift());back=false;drawDeck()});
+ $('yes').addEventListener('click',()=>{q.shift();known++;back=false;drawDeck()});
+};
+startDeck();
+
+/* toggles */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v==='1'}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v?'1':'0')}catch(e){}}};
+const opts=[['o-tr','gogo-tr',false,'nt','해석'],['o-fo','gogo-fo',true,'nf-o','원문 후리가나'],['o-fc','gogo-fc',true,'nf-c','단어·예문 후리가나']];
+for(const [id,key,def,cls,name] of opts){const b=$(id);const set=(on,msg)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,!on);store.set(key,on);if(msg)toast(`${name} ${on?'켜짐':'꺼짐'}`)};set(store.get(key,def));b.addEventListener('click',()=>set(b.getAttribute('aria-pressed')!=='true',1))}
+
+/* tabs */
+const tabs=document.querySelectorAll('nav button');
+const show=v=>{for(const t of tabs){if(t.dataset.v===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;scrollTo(0,0)};
+for(const t of tabs)t.addEventListener('click',()=>show(t.dataset.v));
+}
+</script>
+<script>
+{
+const inIssue=location.pathname.includes('/issues/');
+const base=inIssue?'':'issues/';
+const el=document.getElementById('arch');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const here=(location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html$/)||[])[1];
+fetch(base+'index.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+ const wd=['일','월','화','수','목','금','토'];
+ el.innerHTML=list.map((x,i)=>{const d=new Date(x.date+'T00:00:00');const lab=`${d.getMonth()+1}월 ${d.getDate()}일 (${wd[d.getDay()]})`;
+  const href=i===0?(inIssue?'../':'./'):base+x.date+'.html';const cur=(here?here===x.date:i===0)?' cur':'';
+  return `<a class="${cur.trim()}" href="${esc(href)}"><span class="d">${lab}${i===0?' · 오늘':''}</span><b>${esc(x.title)}</b><span class="jp">${esc(x.words||'')}</span></a>`}).join('');
+}).catch(()=>{el.textContent='지난 호 목록을 불러오지 못했어요.'});
+}
+</script>
+</body>
+</html>
