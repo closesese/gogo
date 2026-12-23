@@ -1,4 +1,4 @@
-const C='gogo-v4';
+const C='gogo-v5';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icons/icon-192.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 // network first so the daily issue is always fresh; cache as offline fallback
